@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Estera — Art Studio Limassol</title>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #1e2060;
+      display: flex;
+      justify-content: center;
+      min-height: 100vh;
+      font-family: 'Inter', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page {
+      background: #2e3180;
+      width: 100%;
+      max-width: 390px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ── HERO ─────────────────────────────────────── */
+    .hero {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      padding: 53px 32px 45px;
+      height: 454px;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: bottom;
+      pointer-events: none;
+    }
+
+    .hero-logo {
+      position: relative;
+      width: 264px;
+      height: 75px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .hero-rule {
+      position: relative;
+      width: 100px;
+      height: 2px;
+      background: #f3f5c6;
+      flex-shrink: 0;
+    }
+
+    .hero-subtitle {
+      position: relative;
+      font-weight: 600;
+      font-size: 16px;
+      color: #f3f5c6;
+      text-align: center;
+      width: 158px;
+      line-height: 1.4;
+    }
+
+    /* ── SHARED DIVIDER ───────────────────────────── */
+    .divider {
+      width: 100%;
+      height: 1px;
+      background: rgba(243, 245, 198, 0.12);
+      flex-shrink: 0;
+    }
+
+    /* ── ABOUT US ─────────────────────────────────── */
+    .about {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 48px 32px;
+    }
+
+    .section-title {
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 4px;
+      color: #f3f5c6;
+    }
+
+    .about-body {
+      font-weight: 600;
+      font-size: 15px;
+      color: rgba(243, 245, 198, 0.9);
+      letter-spacing: -0.3px;
+      line-height: 1.6;
+    }
+
+    /* ── UPCOMING EVENTS ──────────────────────────── */
+    .events {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      padding: 40px 0 40px 32px;
+    }
+
+    .carousel-wrapper {
+      overflow: hidden;
+      width: 100%;
+      cursor: grab;
+    }
+
+    .carousel-wrapper:active { cursor: grabbing; }
+
+    .carousel-track {
+      display: flex;
+      gap: 16px;
+      transition: transform 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      will-change: transform;
+      user-select: none;
+    }
+
+    .event-card {
+      background: #f3f5c6;
+      padding: 24px 20px;
+      width: 240px;
+      flex-shrink: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      border-radius: 4px;
+    }
+
+    .event-date-row {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 700;
+      font-size: 16px;
+      color: #2e3180;
+    }
+
+    .event-info { display: flex; flex-direction: column; gap: 10px; }
+
+    .event-title {
+      font-weight: 700;
+      font-size: 28px;
+      color: #2e3180;
+      line-height: 1.1;
+    }
+
+    .event-details {
+      font-weight: 700;
+      font-size: 12px;
+      color: #2e3180;
+      line-height: 20px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .event-signup {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      background: #2e3180;
+      color: #f3f5c6;
+      font-weight: 600;
+      font-size: 13px;
+      letter-spacing: 1px;
+      padding: 12px 24px;
+      border-radius: 100px;
+      text-decoration: none;
+      align-self: flex-start;
+      white-space: nowrap;
+    }
+
+    .carousel-dots {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      justify-content: center;
+      padding-right: 32px;
+    }
+
+    .dot {
+      height: 6px;
+      border-radius: 3px;
+      background: rgba(243, 245, 198, 0.35);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .dot.active   { width: 20px; background: #f3f5c6; }
+    .dot.inactive { width: 6px; }
+
+    /* ── LOCATION ─────────────────────────────────── */
+    .location {
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+      align-items: center;
+      padding: 40px 32px;
+    }
+
+    .location-text { display: flex; flex-direction: column; gap: 10px; text-align: center; width: 100%; }
+
+    .location-name {
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: 30px;
+      letter-spacing: 4px;
+      color: #f3f5c6;
+    }
+
+    .location-street {
+      font-weight: 400;
+      font-size: 18px;
+      letter-spacing: 1px;
+      color: #f3f5c6;
+    }
+
+    .map-buttons { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; justify-content: center; }
+
+    .map-btn {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: center;
+      background: #f3f5c6;
+      padding: 12px 24px;
+      border-radius: 100px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 13px;
+      color: #2e3180;
+      letter-spacing: 1px;
+      white-space: nowrap;
+      transition: opacity 0.15s;
+    }
+    .map-btn:hover { opacity: 0.88; }
+
+    .map-btn img {
+      width: 20px;
+      height: 20px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    /* ── REGISTRATION FORM ────────────────────────── */
+    .registration {
+      background: rgba(243, 245, 198, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding: 48px 32px 64px;
+    }
+
+    .form-heading {
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: 30px;
+      color: #f3f5c6;
+      line-height: 1.2;
+      text-transform: uppercase;
+    }
+
+    .field { display: flex; flex-direction: column; gap: 8px; }
+
+    .field-label {
+      font-weight: 500;
+      font-size: 11px;
+      color: rgba(243, 245, 198, 0.6);
+      letter-spacing: 1.65px;
+      text-transform: uppercase;
+    }
+
+    .field-input {
+      background: rgba(243, 245, 198, 0.08);
+      border: 1px solid rgba(243, 245, 198, 0.15);
+      border-radius: 10px;
+      padding: 14px 16px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 400;
+      font-size: 15px;
+      color: #f3f5c6;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.2s;
+      -webkit-appearance: none;
+    }
+    .field-input::placeholder { color: rgba(243, 245, 198, 0.35); }
+    .field-input:focus { border-color: rgba(243, 245, 198, 0.45); }
+
+    .contact-options { display: flex; gap: 8px; flex-wrap: wrap; }
+
+    .contact-pill {
+      padding: 9px 18px;
+      border-radius: 24px;
+      font-weight: 500;
+      font-size: 14px;
+      cursor: pointer;
+      border: 1px solid rgba(243, 245, 198, 0.2);
+      background: rgba(243, 245, 198, 0.08);
+      color: rgba(243, 245, 198, 0.9);
+      transition: all 0.18s;
+      white-space: nowrap;
+      user-select: none;
+      font-family: 'Inter', sans-serif;
+    }
+    .contact-pill.active {
+      background: rgba(243, 245, 198, 0.9);
+      color: #2e3180;
+      border-color: transparent;
+    }
+
+    .submit-btn {
+      background: #f3f5c6;
+      color: #2e3180;
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 14px;
+      letter-spacing: 1.12px;
+      padding: 16px 24px;
+      border-radius: 12px;
+      width: 100%;
+      border: none;
+      cursor: pointer;
+      text-align: center;
+      transition: opacity 0.18s;
+    }
+    .submit-btn:hover { opacity: 0.88; }
+    .submit-btn:active { opacity: 0.75; }
+
+    .form-note {
+      font-weight: 400;
+      font-size: 12px;
+      color: rgba(243, 245, 198, 0.35);
+      text-align: center;
+    }
+
+    /* ── SUCCESS PAGE ─────────────────────────────── */
+    .success-page {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      text-align: center;
+      padding: 16px 0 0;
+      animation: fadeIn 0.4s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+
+    .success-icon { font-size: 52px; line-height: 1; }
+
+    .success-title {
+      font-family: 'Caveat', cursive;
+      font-weight: 700;
+      font-size: 32px;
+      color: #f3f5c6;
+      line-height: 1.2;
+    }
+
+    .success-text {
+      font-weight: 400;
+      font-size: 15px;
+      color: rgba(243, 245, 198, 0.75);
+      line-height: 1.6;
+      max-width: 280px;
+    }
+
+    .success-back {
+      margin-top: 8px;
+      background: transparent;
+      border: 1px solid rgba(243, 245, 198, 0.3);
+      color: rgba(243, 245, 198, 0.7);
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+      padding: 10px 24px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .success-back:hover { border-color: rgba(243, 245, 198, 0.6); color: rgba(243, 245, 198, 0.95); }
+
+    /* ── FOOTER ───────────────────────────────────── */
+    .footer {
+      background: rgba(46, 49, 128, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 32px 48px;
+    }
+
+    .footer-label {
+      font-weight: 500;
+      font-size: 10px;
+      color: rgba(243, 245, 198, 0.5);
+      letter-spacing: 1.5px;
+      text-align: center;
+    }
+
+    .footer-links { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+
+    .footer-link {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      background: rgba(243, 245, 198, 0.07);
+      border: 1px solid rgba(243, 245, 198, 0.12);
+      border-radius: 16px;
+      padding: 6px 12px 6px 10px;
+      text-decoration: none;
+      transition: background 0.18s;
+    }
+    .footer-link:hover { background: rgba(243, 245, 198, 0.12); }
+
+    .footer-link img {
+      width: 15px;
+      height: 15px;
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+
+    .footer-link span {
+      font-weight: 500;
+      font-size: 11px;
+      color: rgba(243, 245, 198, 0.85);
+      white-space: nowrap;
+    }
+
+    /* ══════════════════════════════════════════════
+       DESKTOP  ≥ 1024px
+    ══════════════════════════════════════════════ */
+    @media (min-width: 1024px) {
+
+      body { background: #2e3180; }
+
+      .page {
+        max-width: 100%;
+        overflow: visible;
+      }
+
+      /* Shared content width */
+      .about, .location, .registration, .footer {
+        padding-left:  max(80px, calc((100% - 1100px) / 2));
+        padding-right: max(80px, calc((100% - 1100px) / 2));
+      }
+      .events {
+        padding-left:  max(80px, calc((100% - 1100px) / 2));
+        padding-right: max(80px, calc((100% - 1100px) / 2));
+        padding-top: 60px;
+        padding-bottom: 60px;
+      }
+
+      /* ── HERO ── */
+      .hero          { height: 620px; }
+      .hero-logo     { width: 400px; height: 114px; }
+      .hero-subtitle { font-size: 18px; width: auto; }
+
+      /* ── ABOUT US ── */
+      .about {
+        flex-direction: row;
+        align-items: flex-start;
+        gap: 80px;
+        padding-top: 72px;
+        padding-bottom: 72px;
+      }
+      .about .section-title {
+        font-size: 42px;
+        flex-shrink: 0;
+        width: 260px;
+        line-height: 1.1;
+      }
+      .about-body { font-size: 17px; line-height: 1.7; max-width: 560px; }
+
+      /* ── EVENTS ── */
+      .events .section-title { font-size: 42px; }
+
+      /* Disable carousel on desktop — show all cards in a row */
+      .carousel-wrapper {
+        overflow: visible;
+        cursor: default;
+      }
+      .carousel-track {
+        transform: none !important;
+        transition: none !important;
+        flex-wrap: wrap;
+        gap: 24px;
+      }
+      .event-card {
+        width: 300px;
+        flex: 1 1 260px;
+        max-width: 360px;
+      }
+      .event-title  { font-size: 30px; }
+      .carousel-dots { display: none; }
+
+      /* ── LOCATION ── */
+      .location { padding-top: 60px; padding-bottom: 60px; }
+      .location-name   { font-size: 42px; }
+      .location-street { font-size: 20px; }
+      .map-btn { font-size: 15px; padding: 14px 32px; }
+      .map-btn img { width: 22px; height: 22px; }
+
+      /* ── REGISTRATION FORM ── */
+      .registration {
+        align-items: center;
+        padding-top: 80px;
+        padding-bottom: 96px;
+      }
+      .registration #formContent,
+      .registration #successPage {
+        width: 100%;
+        max-width: 560px;
+      }
+      .form-heading { font-size: 42px; }
+
+      /* ── FOOTER ── */
+      .footer {
+        flex-direction: row;
+        justify-content: center;
+        align-items: center;
+        gap: 48px;
+        padding-top: 40px;
+        padding-bottom: 40px;
+      }
+      .footer-links {
+        flex-direction: row;
+        gap: 12px;
+      }
+      .footer-link { padding: 8px 16px 8px 12px; }
+      .footer-link img  { width: 18px; height: 18px; }
+      .footer-link span { font-size: 13px; }
+    }
+
+    /* Tablet  768–1023px — slightly looser padding */
+    @media (min-width: 768px) and (max-width: 1023px) {
+      .page { max-width: 100%; overflow: visible; }
+
+      .about, .location, .registration, .footer {
+        padding-left: 48px;
+        padding-right: 48px;
+      }
+      .events { padding-left: 48px; padding-right: 48px; }
+
+      .hero { height: 520px; }
+      .hero-logo { width: 320px; height: 91px; }
+
+      .carousel-wrapper { overflow: visible; cursor: default; }
+      .carousel-track   { transform: none !important; transition: none !important; flex-wrap: wrap; gap: 20px; }
+      .event-card       { flex: 1 1 260px; max-width: 320px; }
+      .carousel-dots    { display: none; }
+
+      .footer-links { flex-direction: row; gap: 12px; }
+    }
+  </style>
+</head>
+<body>
+<div class="page">
+
+  <!-- ── HERO ──────────────────────────────────────── -->
+  <section class="hero">
+    <img class="hero-bg" src="assets/hero.png" alt="">
+    <img class="hero-logo" src="assets/logo.svg" alt="Estera">
+    <div class="hero-rule"></div>
+    <p class="hero-subtitle">Life Drawing Studio in Limassol</p>
+    <a class="map-btn" style="position:relative;font-size:16px;letter-spacing:1px;padding:17px 24px;" href="#registration">Sign up for an Event</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── ABOUT US ───────────────────────────────────── -->
+  <section class="about">
+    <h2 class="section-title">ABOUT US</h2>
+    <p class="about-body">
+      This is a studio for those who value feeling over copying.<br><br>
+      For those who love imperfect lines, traces of the hand, the atmosphere of a workshop,
+      and that state where time seems to slow down just a little.
+    </p>
+  </section>
+
+  <div class="divider" style="background:rgba(243,245,198,0.1)"></div>
+
+  <!-- ── UPCOMING EVENTS ───────────────────────────── -->
+  <section class="events">
+    <h2 class="section-title">UPCOMING EVENTS</h2>
+
+    <div class="carousel-wrapper" id="carouselWrapper">
+      <div class="carousel-track" id="carouselTrack">
+
+        <!-- Card 1 — May 30 -->
+        <div class="event-card">
+          <div class="event-date-row">
+            <span>30.05</span><span>18:00</span>
+          </div>
+          <div class="event-info">
+            <p class="event-title">Life Drawing with model</p>
+            <div class="event-details">
+              <span>⏱&nbsp;&nbsp;2 hours</span>
+              <span>€&nbsp;&nbsp;40 euros</span>
+              <span>🎨&nbsp;&nbsp;Materials included</span>
+            </div>
+          </div>
+          <a class="event-signup" href="#registration">Sign Up</a>
+        </div>
+
+        <!-- Card 2 — June 6 -->
+        <div class="event-card">
+          <div class="event-date-row">
+            <span>06.06</span><span>18:00</span>
+          </div>
+          <div class="event-info">
+            <p class="event-title">Life Drawing with model</p>
+            <div class="event-details">
+              <span>⏱&nbsp;&nbsp;2 hours</span>
+              <span>€&nbsp;&nbsp;40 euros</span>
+              <span>🎨&nbsp;&nbsp;Materials included</span>
+            </div>
+          </div>
+          <a class="event-signup" href="#registration">Sign Up</a>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="carousel-dots" id="carouselDots">
+      <div class="dot active"   onclick="goToSlide(0)"></div>
+      <div class="dot inactive" onclick="goToSlide(1)"></div>
+    </div>
+  </section>
+
+  <!-- ── LOCATION ───────────────────────────────────── -->
+  <section class="location">
+    <div class="location-text">
+      <p class="location-name">LOCATION</p>
+      <p class="location-street">28 October Ave 367, Limassol</p>
+    </div>
+    <div class="map-buttons">
+      <a class="map-btn"
+         href="https://www.google.com/maps/place/ART-PODVAL/@34.693417,33.0718563,14z/data=!4m6!3m5!1s0x14e733c372e06b47:0xd633df5162e43d38!8m2!3d34.6883683!4d33.0678304!16s%2Fg%2F11s9hn1qgl?entry=ttu&g_ep=EgoyMDI2MDUxMy4wIKXMDSoASAFQAw%3D%3D"
+         target="_blank" rel="noopener">
+        <img src="assets/google-maps-logo.png" alt="Google Maps">
+        Google Maps
+      </a>
+      <a class="map-btn"
+         href="https://ul.waze.com/ul?place=ChIJR2vgcsMz5xQROD3kYlHfM9Y&ll=34.68836830%2C33.06783040&navigate=yes&utm_campaign=default&utm_source=waze_website&utm_medium=lm_share_location"
+         target="_blank" rel="noopener">
+        <img src="assets/waze-logo.png" alt="Waze">
+        Waze
+      </a>
+    </div>
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- ── REGISTRATION FORM ──────────────────────────── -->
+  <section class="registration" id="registration">
+
+    <!-- Form -->
+    <div id="formContent">
+      <div style="display:flex;flex-direction:column;gap:24px;">
+        <h2 class="form-heading">Register for an event</h2>
+
+        <div class="field">
+          <label class="field-label" for="nameInput">Name</label>
+          <input class="field-input" id="nameInput" type="text" placeholder="Your name" autocomplete="name">
+        </div>
+
+        <div class="field">
+          <label class="field-label" for="contactInput">Contact</label>
+          <input class="field-input" id="contactInput" type="text" placeholder="@username or phone number">
+        </div>
+
+        <div class="field">
+          <p class="field-label">Preferred Contact</p>
+          <div class="contact-options">
+            <button class="contact-pill active"    data-value="Telegram"  onclick="selectPill(this)">Telegram</button>
+            <button class="contact-pill"           data-value="Instagram" onclick="selectPill(this)">Instagram</button>
+            <button class="contact-pill"           data-value="WhatsApp"  onclick="selectPill(this)">WhatsApp</button>
+          </div>
+        </div>
+
+        <button class="submit-btn" onclick="submitForm()">SEND REGISTRATION</button>
+
+        <p class="form-note">Data is sent to the studio's registration sheet</p>
+      </div>
+    </div>
+
+    <!-- Success state -->
+    <div class="success-page" id="successPage">
+      <div class="success-icon">🎨</div>
+      <p class="success-title">You're registered!</p>
+      <p class="success-text">We'll be in touch soon to confirm your spot. See you at the studio!</p>
+      <button class="success-back" onclick="resetForm()">Register for another event</button>
+    </div>
+
+  </section>
+
+  <!-- ── FOOTER / FIND US ──────────────────────────── -->
+  <footer class="footer">
+    <p class="footer-label">FIND US</p>
+    <div class="footer-links">
+      <a class="footer-link" href="https://t.me/estera_studio" target="_blank" rel="noopener">
+        <img src="assets/tg-logo.png" alt="Telegram">
+        <span>@estera_studio</span>
+      </a>
+      <a class="footer-link" href="https://www.instagram.com/esterastudio" target="_blank" rel="noopener">
+        <img src="assets/ig-logo.png" alt="Instagram">
+        <span>@esterastudio</span>
+      </a>
+      <a class="footer-link" href="https://wa.me" target="_blank" rel="noopener">
+        <img src="assets/wa-logo.png" alt="WhatsApp">
+        <span>WhatsApp</span>
+      </a>
+    </div>
+  </footer>
+
+</div>
+
+<script>
+  /* ── CAROUSEL (mobile only) ───────────────────────── */
+  let currentSlide = 0;
+  const TOTAL_SLIDES = 2;
+  const CARD_WIDTH = 240;
+  const CARD_GAP = 16;
+
+  const isDesktop = () => window.innerWidth >= 768;
+
+  function goToSlide(index) {
+    if (isDesktop()) return;
+    currentSlide = Math.max(0, Math.min(index, TOTAL_SLIDES - 1));
+    const offset = currentSlide * (CARD_WIDTH + CARD_GAP);
+    document.getElementById('carouselTrack').style.transform = `translateX(-${offset}px)`;
+    document.querySelectorAll('.dot').forEach((dot, i) => {
+      dot.className = 'dot ' + (i === currentSlide ? 'active' : 'inactive');
+    });
+  }
+
+  // Reset carousel when resizing to desktop
+  window.addEventListener('resize', () => {
+    if (isDesktop()) {
+      document.getElementById('carouselTrack').style.transform = '';
+      currentSlide = 0;
+    }
+  });
+
+  let dragStartX = 0;
+  let isDragging = false;
+  const wrapper = document.getElementById('carouselWrapper');
+
+  wrapper.addEventListener('touchstart', e => {
+    if (isDesktop()) return;
+    dragStartX = e.touches[0].clientX;
+  }, { passive: true });
+
+  wrapper.addEventListener('touchend', e => {
+    if (isDesktop()) return;
+    const diff = dragStartX - e.changedTouches[0].clientX;
+    if (Math.abs(diff) > 40) goToSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+  });
+
+  wrapper.addEventListener('mousedown', e => {
+    if (isDesktop()) return;
+    isDragging = true;
+    dragStartX = e.clientX;
+    e.preventDefault();
+  });
+
+  window.addEventListener('mouseup', e => {
+    if (!isDragging) return;
+    isDragging = false;
+    if (isDesktop()) return;
+    const diff = dragStartX - e.clientX;
+    if (Math.abs(diff) > 40) goToSlide(diff > 0 ? currentSlide + 1 : currentSlide - 1);
+  });
+
+  /* ── CONTACT PILLS ────────────────────────────────── */
+  function selectPill(el) {
+    document.querySelectorAll('.contact-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  /* ── FORM SUBMISSION ──────────────────────────────── */
+  // Paste your deployed Apps Script URL here after deployment:
+  const APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwU91sB3gNaEBxXLb2g3i2fH9HMhIU4ulO-fELzb_dSQMuTc0Z1EAu2et_5_RfB3DgRNw/exec';
+
+  async function submitForm() {
+    const name    = document.getElementById('nameInput').value.trim();
+    const contact = document.getElementById('contactInput').value.trim();
+    const method  = document.querySelector('.contact-pill.active')?.dataset.value || '';
+
+    if (!name) {
+      const input = document.getElementById('nameInput');
+      input.focus();
+      input.style.borderColor = 'rgba(243,245,198,0.6)';
+      setTimeout(() => input.style.borderColor = '', 1400);
+      return;
+    }
+
+    const btn = document.querySelector('.submit-btn');
+    btn.disabled = true;
+    btn.textContent = 'SENDING…';
+
+    try {
+      // GET with URL params avoids the redirect/body-drop issue with Apps Script
+      const params = new URLSearchParams({ name, contact, method });
+      await fetch(`${APPS_SCRIPT_URL}?${params}`, { mode: 'no-cors' });
+    } catch (err) {
+      console.warn('Submission error:', err);
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'SEND REGISTRATION';
+
+    document.getElementById('formContent').style.display = 'none';
+    document.getElementById('successPage').style.display = 'flex';
+  }
+
+  function resetForm() {
+    document.getElementById('nameInput').value = '';
+    document.getElementById('contactInput').value = '';
+    document.querySelectorAll('.contact-pill').forEach((p, i) => {
+      p.classList.toggle('active', i === 0);
+    });
+    document.getElementById('successPage').style.display = 'none';
+    document.getElementById('formContent').style.display = '';
+  }
+</script>
+</body>
+</html>
