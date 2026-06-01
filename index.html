@@ -607,23 +607,7 @@
     <div class="carousel-wrapper" id="carouselWrapper">
       <div class="carousel-track" id="carouselTrack">
 
-        <!-- Card 1 — May 30 -->
-        <div class="event-card">
-          <div class="event-date-row">
-            <span>30.05</span><span>18:00</span>
-          </div>
-          <div class="event-info">
-            <p class="event-title">Life Drawing with model</p>
-            <div class="event-details">
-              <span>⏱&nbsp;&nbsp;2 hours</span>
-              <span>€&nbsp;&nbsp;40 euros</span>
-              <span>🎨&nbsp;&nbsp;Materials included</span>
-            </div>
-          </div>
-          <a class="event-signup" href="#registration">Sign Up</a>
-        </div>
-
-        <!-- Card 2 — June 6 -->
+        <!-- Card 1 — June 6 -->
         <div class="event-card">
           <div class="event-date-row">
             <span>06.06</span><span>18:00</span>
@@ -632,7 +616,23 @@
             <p class="event-title">Life Drawing with model</p>
             <div class="event-details">
               <span>⏱&nbsp;&nbsp;2 hours</span>
-              <span>€&nbsp;&nbsp;40 euros</span>
+              <span>€&nbsp;&nbsp;50 euros</span>
+              <span>🎨&nbsp;&nbsp;Materials included</span>
+            </div>
+          </div>
+          <a class="event-signup" href="#registration">Sign Up</a>
+        </div>
+
+        <!-- Card 2 — June 13 -->
+        <div class="event-card">
+          <div class="event-date-row">
+            <span>13.06</span><span>18:00</span>
+          </div>
+          <div class="event-info">
+            <p class="event-title">Life Drawing with model</p>
+            <div class="event-details">
+              <span>⏱&nbsp;&nbsp;2 hours</span>
+              <span>€&nbsp;&nbsp;50 euros</span>
               <span>🎨&nbsp;&nbsp;Materials included</span>
             </div>
           </div>
@@ -696,6 +696,16 @@
             <button class="contact-pill active"    data-value="Telegram"  onclick="selectPill(this)">Telegram</button>
             <button class="contact-pill"           data-value="Instagram" onclick="selectPill(this)">Instagram</button>
             <button class="contact-pill"           data-value="WhatsApp"  onclick="selectPill(this)">WhatsApp</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <p class="field-label">Date</p>
+          <div class="contact-options" id="datePills">
+            <button class="contact-pill active" data-value="06.06" onclick="selectDate(this)">06.06</button>
+            <button class="contact-pill"        data-value="13.06" onclick="selectDate(this)">13.06</button>
+            <button class="contact-pill"        data-value="20.06" onclick="selectDate(this)">20.06</button>
+            <button class="contact-pill"        data-value="27.06" onclick="selectDate(this)">27.06</button>
           </div>
         </div>
 
@@ -795,7 +805,13 @@
 
   /* ── CONTACT PILLS ────────────────────────────────── */
   function selectPill(el) {
-    document.querySelectorAll('.contact-pill').forEach(p => p.classList.remove('active'));
+    el.closest('.contact-options').querySelectorAll('.contact-pill').forEach(p => p.classList.remove('active'));
+    el.classList.add('active');
+  }
+
+  /* ── DATE PILLS ───────────────────────────────────── */
+  function selectDate(el) {
+    document.querySelectorAll('#datePills .contact-pill').forEach(p => p.classList.remove('active'));
     el.classList.add('active');
   }
 
@@ -806,7 +822,8 @@
   async function submitForm() {
     const name    = document.getElementById('nameInput').value.trim();
     const contact = document.getElementById('contactInput').value.trim();
-    const method  = document.querySelector('.contact-pill.active')?.dataset.value || '';
+    const method  = document.querySelector('#formContent .contact-options:not(#datePills) .contact-pill.active')?.dataset.value || '';
+    const date    = document.querySelector('#datePills .contact-pill.active')?.dataset.value || '';
 
     if (!name) {
       const input = document.getElementById('nameInput');
@@ -822,7 +839,7 @@
 
     try {
       // GET with URL params avoids the redirect/body-drop issue with Apps Script
-      const params = new URLSearchParams({ name, contact, method });
+      const params = new URLSearchParams({ name, contact, method, date });
       await fetch(`${APPS_SCRIPT_URL}?${params}`, { mode: 'no-cors' });
     } catch (err) {
       console.warn('Submission error:', err);
@@ -838,7 +855,10 @@
   function resetForm() {
     document.getElementById('nameInput').value = '';
     document.getElementById('contactInput').value = '';
-    document.querySelectorAll('.contact-pill').forEach((p, i) => {
+    document.querySelectorAll('#formContent .contact-options:not(#datePills) .contact-pill').forEach((p, i) => {
+      p.classList.toggle('active', i === 0);
+    });
+    document.querySelectorAll('#datePills .contact-pill').forEach((p, i) => {
       p.classList.toggle('active', i === 0);
     });
     document.getElementById('successPage').style.display = 'none';
